@@ -20,6 +20,11 @@
             "Business & Daily: learn five industry terms with the audio beside each."
           ]
         },
+        duo: {
+          weave: "Say the greetings aloud with Hanz, and bring two or three words or sentences into the drill.",
+          topics: "Greetings and introductions. Duolingo’s path changes over time.",
+          gaps: "It does not systematically teach ä, ö, ü, ß, ch, ei/ie, or sp/st. Check those sounds with the audio on this page and with DWDS."
+        },
         items: [
           { id: "m1", text: "Read simple German words aloud with the correct vowel and consonant sounds (ä, ö, ü, ß, ch, sch, sp/st, ei/ie, eu/äu) by December 31, 2026." },
           { id: "m2", text: "Say and write 10 set phrases: hello, goodbye, please, thank you, excuse me, I don't understand, my name. Nicos Weg: “Welcome to A1,” Hallo! and Kein Problem! (DW unit titles as listed in December 2026)." },
@@ -43,6 +48,11 @@
             "Check on February 28, 2027, plus the monthly two-minute recording from January.",
             "Business & Daily: learn the training vocabulary and daily-routine phrases."
           ]
+        },
+        duo: {
+          weave: "Say two or three new words, or a pattern question, aloud with Hanz, then use them in Nicos Weg.",
+          topics: "Food, family, and articles, with simple introductions. Duolingo’s path changes over time.",
+          gaps: "Learn each noun with its article (der, die, das) and plural from DWDS. The app drills nouns in sentences, not gender tables. Sie is formal; du is informal."
         },
         items: [
           { id: "m5", text: "January 31, 2027 check: two-minute recording." },
@@ -68,6 +78,11 @@
             "Check on April 25, 2027.",
             "Business & Daily: read the first paragraph of one German press release."
           ]
+        },
+        duo: {
+          weave: "Bring a confusing case ending, or a haben or sein participle, to Hanz and drill full sentences.",
+          topics: "Accusative and dative, daily routines, and the past. Duolingo’s path changes over time.",
+          gaps: "Akkusativ, Dativ, and the Perfekt arrive by pattern, not as explicit rules. Spoken German prefers the Perfekt; written Präteritum is usual for sein, haben, and the modals."
         },
         items: [
           { id: "m10", text: "Speak and write about the past in about eight simple sentences using the Perfekt (Phase 2 aim). Nicos Weg: “Wie war dein Urlaub?” and “Der Ausflug.”" },
@@ -95,6 +110,11 @@
             "Business & Daily: describe a training session in German."
           ]
         },
+        duo: {
+          weave: "Pair a travel, work, or daily-routine prompt with a Hanz role-play, and say the lines freely.",
+          topics: "Travel, work, and daily routines. Duolingo’s path changes over time.",
+          gaps: "Short exercises rarely require a free verb-second sentence or a weil or dass clause. Drill those with Hanz, verb at the end of the clause."
+        },
         items: [
           { id: "m16", text: "Three role-plays of two to three minutes (café or restaurant, directions, shopping or travel), mostly in German, each also written as a short paragraph (Phase 3 aim). Nicos Weg: Unit 10, “An der Ampel links.”" },
           { id: "m17", text: "May 30, 2027 check: two-minute recording." },
@@ -118,6 +138,11 @@
             "The closing weeks do not add new material.",
             "Business & Daily: read five business-press headlines."
           ]
+        },
+        duo: {
+          weave: "Keep Duolingo to a 5 to 10 minute recall warm-up, then speak spontaneously with Hanz.",
+          topics: "Conversation and review of earlier themes. Duolingo’s path changes over time.",
+          gaps: "Connected speech comes first: Slow German, tagesschau in Einfacher Sprache, and Easy German, with a spontaneous Hanz conversation."
         },
         items: [
           { id: "m20", text: "Rehearse the request: Darf ich ein bisschen Deutsch mit Ihnen sprechen?" },

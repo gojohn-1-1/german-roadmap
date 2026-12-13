@@ -26,7 +26,7 @@ A1 to C2 name the Common European Framework of Reference (Council of Europe). Th
 
 ## Sources
 
-Nicos Weg unit titles are taken from the Deutsche Welle A1 course page as read on December 12, 2026. DW can change that layout, so every citation on the page says so. The sample week is about 4 hours 40 minutes. The plan’s own estimate is low A2 by July 2027. That estimate is not a test result.
+Nicos Weg unit titles are taken from the Deutsche Welle A1 course page as read on December 12, 2026. DW can change that layout, so every citation on the page says so. The sample week is about 5 hours. Duolingo is a short vocabulary and pattern warm-up that feeds Hanz speaking practice and Nicos Weg. It does not set the phase order. The German course address was checked on December 13, 2026. The plan’s own estimate is low A2 by July 2027. That estimate is not a test result.
 
 The three prayer texts are the common Catholic wordings in German, checked in December 2026 against Vatican News, the Diocese of Regensburg, kathpress, and a Deutsche Bischofskonferenz statement. The Gotteslob book was not opened, so the page does not print hymn numbers. Phrase and prayer audio is a synthetic voice, `de-DE-ConradNeural`, in Standarddeutsch. No phonetic spelling is printed.
 
