@@ -4,6 +4,7 @@
   var state = {
     done: {},
     notes: emptyNotes(),
+    duolingoUnit: "",
     variety: "standard",
     saving: "checking",
   };
@@ -95,6 +96,13 @@
     return notes;
   }
 
+  function normalizeUnit(value) {
+    if (typeof value !== "string") return "";
+    var text = value.replace(/\s+/g, " ").trim();
+    if (text.length > 160) text = text.slice(0, 160).trim();
+    return text;
+  }
+
   function notesFor(phaseId) {
     var list = state.notes[String(phaseId)];
     return Array.isArray(list) ? list : [];
@@ -109,7 +117,7 @@
   }
 
   function readRecord() {
-    var empty = { done: {}, notes: emptyNotes() };
+    var empty = { done: {}, notes: emptyNotes(), duolingoUnit: "" };
     if (state.saving !== "saved") return empty;
     var s = store();
     if (!s) return empty;
@@ -120,6 +128,7 @@
       return {
         done: normalizeDone(parsed),
         notes: normalizeNotes(parsed && parsed.notes),
+        duolingoUnit: normalizeUnit(parsed && parsed.duolingoUnit),
       };
     } catch (e) {
       return empty;
@@ -135,7 +144,11 @@
       Object.keys(state.done).forEach(function (id) {
         if (state.done[id]) out[id] = true;
       });
-      s.setItem(R.storageKey, JSON.stringify({ done: out, notes: state.notes }));
+      s.setItem(R.storageKey, JSON.stringify({
+        done: out,
+        notes: state.notes,
+        duolingoUnit: state.duolingoUnit || "",
+      }));
     } catch (e) {
       state.saving = "session";
       renderSaveNote();
@@ -400,9 +413,9 @@
   function renderSaveNote() {
     var el = $("save-note");
     if (state.saving === "saved") {
-      el.textContent = "Ticks and study notes are saved in this browser, on this device only. They do not change the published page. Export keeps a file that can be imported in another browser.";
+      el.textContent = "Ticks, study notes, and the current Duolingo unit are saved in this browser, on this device only. They do not change the published page. Export keeps a file that can be imported in another browser.";
     } else if (state.saving === "session") {
-      el.textContent = "This browser does not allow saving, so ticks and study notes last only until the page reloads. Export can still download a file of the ticks and notes on this screen.";
+      el.textContent = "This browser does not allow saving, so ticks, study notes, and the Duolingo unit last only until the page reloads. Export can still download a file of what is on this screen.";
     } else {
       el.textContent = "";
     }
@@ -440,6 +453,71 @@
       var key = btn.getAttribute("data-filter");
       if (labels[key]) btn.textContent = labels[key];
     });
+  }
+
+  function renderDuoLine(label, text) {
+    var p = document.createElement("p");
+    var k = document.createElement("span");
+    k.className = "duo-k";
+    k.textContent = label + ". ";
+    p.appendChild(k);
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
+  function renderDuoPhase(phase) {
+    var duo = phase.duo;
+    if (!duo) return null;
+    var block = document.createElement("div");
+    block.className = "duo-phase";
+    var heading = document.createElement("h4");
+    heading.textContent = "Duolingo in this phase";
+    block.appendChild(heading);
+    block.appendChild(renderDuoLine("How to weave it in", duo.weave));
+    block.appendChild(renderDuoLine("Approximate matching topics", duo.topics));
+    block.appendChild(renderDuoLine("Where Duolingo skips the explanation", duo.gaps));
+    return block;
+  }
+
+  function renderDuoBookmark() {
+    var input = $("duo-unit");
+    var card = $("duo-bookmark");
+    var clearBtn = $("duo-clear");
+    var printLine = $("duo-print");
+    if (!input || !card) return;
+    input.value = state.duolingoUnit;
+    var set = !!state.duolingoUnit;
+    card.classList.toggle("is-empty", !set);
+    if (clearBtn) clearBtn.hidden = !set;
+    if (printLine) printLine.textContent = set ? state.duolingoUnit : "";
+  }
+
+  function saveDuoUnit() {
+    var input = $("duo-unit");
+    var status = $("duo-status");
+    if (!input) return;
+    var text = normalizeUnit(input.value);
+    if (!text) {
+      if (status) status.textContent = "Write a unit name before saving.";
+      input.focus();
+      return;
+    }
+    state.duolingoUnit = text;
+    persist();
+    renderDuoBookmark();
+    if (status) {
+      status.textContent = state.saving === "saved" ? "Saved" : "This browser did not store the unit.";
+    }
+  }
+
+  function clearDuoUnit() {
+    state.duolingoUnit = "";
+    persist();
+    renderDuoBookmark();
+    var status = $("duo-status");
+    if (status) status.textContent = "";
+    var input = $("duo-unit");
+    if (input) input.focus();
   }
 
   function renderAims(phase) {
@@ -594,6 +672,8 @@
         list.appendChild(tickItem(item, { badge: true }));
       });
       art.appendChild(head);
+      var duo = renderDuoPhase(phase);
+      if (duo) art.appendChild(duo);
       art.appendChild(renderStudyNotes(phase));
       var aims = renderAims(phase);
       if (aims) art.appendChild(aims);
@@ -652,10 +732,11 @@
     });
     var payload = {
       name: "Joyce German roadmap",
-      version: 2,
+      version: 3,
       saved: new Date().toISOString(),
       done: done,
       notes: state.notes,
+      duolingoUnit: state.duolingoUnit || "",
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
@@ -694,8 +775,16 @@
         if (parsed && Object.prototype.hasOwnProperty.call(parsed, "notes")) {
           state.notes = normalizeNotes(parsed.notes);
         }
+        if (parsed && Object.prototype.hasOwnProperty.call(parsed, "duolingoUnit")) {
+          state.duolingoUnit = normalizeUnit(parsed.duolingoUnit);
+        }
         persist();
         renderPhases();
+        renderDuoBookmark();
+        var duoStatus = $("duo-status");
+        if (duoStatus && parsed && Object.prototype.hasOwnProperty.call(parsed, "duolingoUnit")) {
+          duoStatus.textContent = state.duolingoUnit ? "Saved" : "";
+        }
         var c = counts();
         setMessage("Imported. " + c.done + " of " + c.total + " milestones done, " + c.left + " remaining. " + noteTotal() + " study notes.");
       } catch (e) {
@@ -711,16 +800,26 @@
   function clearTicks() {
     var c = counts();
     var notes = noteTotal();
-    if (c.done === 0 && notes === 0) {
+    var unit = state.duolingoUnit;
+    if (c.done === 0 && notes === 0 && !unit) {
       setMessage("There are no ticks or study notes to clear.");
       return;
     }
-    if (!window.confirm("Clear all ticks and study notes in this browser?")) return;
+    var prompt = unit
+      ? "Clear all ticks, study notes, and the saved Duolingo unit in this browser?"
+      : "Clear all ticks and study notes in this browser?";
+    if (!window.confirm(prompt)) return;
     state.done = {};
     state.notes = emptyNotes();
+    state.duolingoUnit = "";
     persist();
     renderPhases();
-    setMessage("Ticks and study notes cleared in this browser.");
+    renderDuoBookmark();
+    var duoStatus = $("duo-status");
+    if (duoStatus) duoStatus.textContent = "";
+    setMessage(unit
+      ? "Ticks, study notes, and the Duolingo unit cleared in this browser."
+      : "Ticks and study notes cleared in this browser.");
   }
 
   var TABS = ["overview", "plan", "phrases", "resources", "domain", "reading"];
@@ -1048,13 +1147,33 @@
       if (file) importTicks(file);
     });
     $("clear-ticks").addEventListener("click", clearTicks);
+    var duoForm = $("duo-form");
+    if (duoForm) {
+      duoForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        saveDuoUnit();
+      });
+    }
+    var duoClear = $("duo-clear");
+    if (duoClear) duoClear.addEventListener("click", clearDuoUnit);
+    var duoInput = $("duo-unit");
+    if (duoInput) {
+      duoInput.addEventListener("input", function () {
+        var status = $("duo-status");
+        if (status && status.textContent === "Saved" && normalizeUnit(duoInput.value) !== state.duolingoUnit) {
+          status.textContent = "";
+        }
+      });
+    }
     bindMenu();
     window.addEventListener("storage", function (event) {
       if (event.key !== R.storageKey) return;
       var record = readRecord();
       state.done = record.done;
       state.notes = record.notes;
+      state.duolingoUnit = record.duolingoUnit;
       renderPhases();
+      renderDuoBookmark();
     });
   }
 
@@ -1294,12 +1413,14 @@
     var record = readRecord();
     state.done = record.done;
     state.notes = record.notes;
+    state.duolingoUnit = record.duolingoUnit;
     stackTables();
     bindToTop();
     bindMenuCrest();
     bindPhraseAudio();
     bind();
     renderSaveNote();
+    renderDuoBookmark();
     renderPhases();
     onRoute();
   }
