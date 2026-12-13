@@ -1117,8 +1117,9 @@ ol.seq li + li { margin-top: 0.4rem; }
 }
 
 .site-footer {
-  margin-top: 0.85rem;
+  margin-top: 1.35rem;
   padding: 0.15rem 0 calc(4.5rem + env(safe-area-inset-bottom));
+  text-align: center;
 }
 
 .site-footer p {
@@ -1557,9 +1558,10 @@ body::before {
 
 .now-rings {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
+.ring-all { margin-top: 1.85rem; }
 
 .ring { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
 .ring p { margin: 0; text-align: center; line-height: 1.15; }
@@ -1776,6 +1778,7 @@ body::before {
 
 @media (max-width: 420px) {
   .now-card { grid-template-columns: 1fr; }
+  .now-rings { justify-content: center; }
 }
 
 @media (min-width: 800px) {
@@ -2340,45 +2343,32 @@ tbody tr.is-playing:nth-child(even) {
   .variety-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.brand-title {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  min-width: 0;
+/* Architectural heraldry: oak wreath on the phase ring, and sparse section dividers. */
+
+.ring-medallion {
+  position: relative;
+  width: 9rem;
+  aspect-ratio: 419 / 330;
 }
 
-.brand-title h1 { margin: 0; }
-
-.brand-eagle {
-  width: 2.05rem;
-  height: 2.05rem;
-  flex: 0 0 auto;
-  display: block;
+.oak-wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
-.now-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+.ring-medallion .ring-face {
+  position: absolute;
+  left: 50%;
+  top: 48.5%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
 }
 
-.now-sprig {
-  height: 1.28rem;
-  width: auto;
-  display: block;
-  flex: 0 0 auto;
-}
-
-.now-sprig.flip,
-.engraved-divider .flip { transform: scaleX(-1); }
-
-.ring-crest {
-  display: block;
-  height: 1.15rem;
-  width: auto;
-  margin: 0 auto 0.12rem;
-}
+#phase-ring .ring-of { margin-top: 0.65rem; }
 
 .now-card {
   background-image:
@@ -2395,9 +2385,9 @@ tbody tr.is-playing:nth-child(even) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
-  width: min(22rem, 100%);
-  margin: 1.2rem auto 0.2rem;
+  gap: 0.55rem;
+  width: min(24rem, 100%);
+  margin: 1.55rem auto 0.45rem;
   pointer-events: none;
 }
 
@@ -2416,22 +2406,17 @@ tbody tr.is-playing:nth-child(even) {
   flex: 0 0 auto;
 }
 
-.engraved-divider .div-oak { height: 1.35rem; }
-.engraved-divider .div-eagle { height: 1.55rem; }
-.engraved-divider .div-cross { height: 0.92rem; }
+.engraved-divider .div-oak { height: 1.55rem; }
+.engraved-divider .div-eagle { height: 1.85rem; }
+.engraved-divider .div-cross { height: 0.95rem; }
+.engraved-divider .flip { transform: scaleX(-1); }
 
-.dash .engraved-divider { margin: 0.1rem auto; }
-
-.engraved-divider + .fold,
-.engraved-divider + section { margin-top: 0.85rem; }
-
-.foot-divider {
-  width: min(13.5rem, 70%);
-  margin: 0.1rem auto 0.55rem;
+.footer-eagle {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  margin: 0.35rem auto 0.4rem;
 }
-
-.foot-divider .div-oak { height: 1.05rem; }
-.foot-divider .div-eagle { height: 1.2rem; }
 
 .stop-panel,
 .duo-bookmark {
@@ -2447,19 +2432,6 @@ tbody tr.is-playing:nth-child(even) {
 }
 
 .stop-panel { padding-bottom: 0.85rem; }
-
-.stop-panel::before,
-.stop-panel::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: url("../assets/marks/lozenge.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-
-.stop-panel::before { top: 2px; left: 2px; }
-.stop-panel::after { right: 2px; bottom: 2px; }
 
 .prayer-card,
 .reading-card {
@@ -2490,24 +2462,6 @@ tbody tr.is-playing:nth-child(even) {
     inset 0 0 0 1px var(--rule);
 }
 
-.prayer-card::before,
-.prayer-card::after,
-.reading-card::before,
-.reading-card::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: url("../assets/marks/lozenge.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-
-.prayer-card::before,
-.reading-card::before { top: 8px; left: 3px; }
-
-.prayer-card::after,
-.reading-card::after { right: 3px; bottom: 3px; }
-
 .rubric-cross {
   margin: 0.2rem 0 0.15rem;
   text-align: center;
@@ -2534,36 +2488,9 @@ tbody tr.is-playing:nth-child(even) {
   box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.72);
 }
 
-.takeaway::after,
-.level-callout::after {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  right: 0.62rem;
-  width: 1.3rem;
-  height: 1.3rem;
-  background: url("../assets/marks/eagle-imperial.svg") center / contain no-repeat;
-  opacity: 0.33;
-  pointer-events: none;
-}
-
-.takeaway-label,
-.level-callout .dash-label {
-  position: relative;
-  z-index: 1;
-  padding-right: 1.85rem;
-}
-
-.level-callout .dash-label {
-  min-height: 1.3rem;
-  display: flex;
-  align-items: center;
-}
-
-@media (max-width: 720px) {
-  .brand-eagle { width: 1.72rem; height: 1.72rem; }
-  .brand-title { gap: 0.32rem; }
-  .now-sprig { height: 1.12rem; }
+@media (max-width: 420px) {
+  .ring-medallion { width: 8.15rem; }
+  .now-rings { gap: 0.35rem; }
 }
 
 @media print {
@@ -2664,13 +2591,9 @@ tbody tr.is-playing:nth-child(even) {
   .prayer-card,
   .reading-card { border-top: 3px solid #7D1F24 !important; }
 
-  .takeaway::after,
-  .level-callout::after { content: none !important; }
-
-  .brand-eagle,
+  .oak-wreath,
   .engraved-divider img,
-  .now-sprig,
-  .ring-crest,
+  .footer-eagle,
   .rubric-cross img,
   .banner-rule {
     -webkit-print-color-adjust: exact;
