@@ -61,6 +61,27 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("../assets/fonts/UnifrakturMaguntia.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   --primary: #16324F;
@@ -79,6 +100,8 @@
   --serif: "Playfair Display Lining", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Montserrat", "Segoe UI", sans-serif;
   --uncial: "Uncial Antiqua Lining", "Playfair Display Lining", serif;
+  --blackletter: "UnifrakturMaguntia", "Playfair Display Lining", serif;
+  --specimen: "EB Garamond", "Playfair Display Lining", serif;
   --wrap: 68rem;
   color-scheme: light;
 }
@@ -200,7 +223,13 @@ a:hover { color: var(--depth); }
   color: var(--primary);
 }
 
-h1, h2, h3, .kpi-value, .panel-value {
+h1, h2 {
+  font-family: var(--blackletter);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+
+h3, .kpi-value, .panel-value {
   font-family: var(--serif);
   font-weight: 700;
   font-variant-numeric: lining-nums;
@@ -287,8 +316,8 @@ section, .fold { margin-top: 1.75rem; }
 
 h2 {
   margin: 0;
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  line-height: 1.2;
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  line-height: 1.35;
   color: var(--primary);
 }
 
@@ -826,7 +855,8 @@ button[aria-pressed="true"] {
 
 .duo-phase p {
   margin: 0.35rem 0 0;
-  font-size: 0.95rem;
+  font-family: var(--specimen);
+  font-size: 1.05rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -1550,8 +1580,8 @@ body::before {
 
 .now-name {
   margin: 0.15rem 0 0;
-  font-size: 1.45rem;
-  line-height: 1.15;
+  font-size: 1.7rem;
+  line-height: 1.3;
 }
 
 .now-dates { margin: 0.25rem 0 0; }
@@ -1561,7 +1591,7 @@ body::before {
   align-items: flex-start;
   gap: 0.45rem;
 }
-.ring-all { margin-top: 2.28rem; }
+.ring-all { margin-top: 1.7rem; }
 
 .ring { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
 .ring p { margin: 0; text-align: center; line-height: 1.15; }
@@ -1920,6 +1950,8 @@ h3 {
   min-width: 0;
   overflow-wrap: break-word;
   line-height: 1.35;
+  font-family: var(--specimen);
+  font-size: 1.12rem;
 }
 
 .phrase-line > .phrase-ga { padding-top: 0.42rem; }
@@ -2060,8 +2092,8 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 
 .prayer-verse p {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.12rem;
+  font-family: var(--specimen);
+  font-size: 1.15rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -2347,8 +2379,8 @@ tbody tr.is-playing:nth-child(even) {
 
 .ring-medallion {
   position: relative;
-  width: 8.1rem;
-  aspect-ratio: 117.79 / 118.25;
+  width: 6.85rem;
+  aspect-ratio: 244 / 236;
 }
 
 .oak-wreath {
@@ -2362,8 +2394,8 @@ tbody tr.is-playing:nth-child(even) {
 
 .ring-medallion .ring-face {
   position: absolute;
-  left: 48.5%;
-  top: 44.8%;
+  left: 49.5%;
+  top: 46%;
   transform: translate(-50%, -50%);
   z-index: 1;
 }

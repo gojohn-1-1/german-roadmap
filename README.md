@@ -16,7 +16,9 @@ Published at [https://gojohn-1-1.github.io/german-roadmap/](https://gojohn-1-1.g
 
 ## Brand
 
-Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header brand row uses the white primary logo, the crest locked to “Joyce.” The menu bar uses the white crest with a brass bar beside the section name. Section titles are plain Playfair labels. The monogram is not used. Licenses are in `assets/fonts/`.
+Large page and section headings (the header title and the h2s) use UnifrakturMaguntia. Smaller card titles, eyebrows, and numerals stay in Playfair Display Lining. German example sentences, prayer texts, vocabulary, and the Duolingo notes use EB Garamond. Body, labels, tabs, and buttons use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header brand row uses the white primary logo, the crest locked to “Joyce.” The menu bar uses the white crest with a brass bar beside the section name. The monogram is not used. A comparison of the heading and specimen faces is in `docs/font-specimens.html`, which is not in the menu. Licenses are in `assets/fonts/`.
+
+The Current Phase wreath is a solid oak garland drawn from the public-domain leaf in [File:Harz-Berg-Kalender 1927 S.16 Eichenblatt.svg](https://commons.wikimedia.org/wiki/File:Harz-Berg-Kalender_1927_S.16_Eichenblatt.svg) (Allgemeiner Harz-Berg-Kalender, 1927, public domain). The same leaf is the divider oak. Ink is `#7A5F16` on parchment.
 
 The German palette keeps the Joyce roles: Prussian blue `#16324F` for the header and dark panels, deeper blue `#0E2238` for the darker shade, antique brass `#C59B27` for fills, bars, and text on those blues, and Rhine blue `#7EC4E0` for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Brass is not used as text on cream or parchment. Rhine blue stays on the takeaway spine and label and on the today marker in the phase strip.
 
