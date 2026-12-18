@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Cross patonce in the ornament tone, for the last section break. -->
+  <g fill="#7A5F16">
+    <path d="M46 52 42 30c-4-2-8-6-6-12 2-4 6-2 8 2 2-6 4-12 8-12s6 6 8 12c2-4 6-6 8-2 2 6-2 10-6 12L54 52Z"/>
+    <path d="M46 52 42 30c-4-2-8-6-6-12 2-4 6-2 8 2 2-6 4-12 8-12s6 6 8 12c2-4 6-6 8-2 2 6-2 10-6 12L54 52Z" transform="rotate(90 50 50)"/>
+    <path d="M46 52 42 30c-4-2-8-6-6-12 2-4 6-2 8 2 2-6 4-12 8-12s6 6 8 12c2-4 6-6 8-2 2 6-2 10-6 12L54 52Z" transform="rotate(180 50 50)"/>
+    <path d="M46 52 42 30c-4-2-8-6-6-12 2-4 6-2 8 2 2-6 4-12 8-12s6 6 8 12c2-4 6-6 8-2 2 6-2 10-6 12L54 52Z" transform="rotate(270 50 50)"/>
+  </g>
+</svg>

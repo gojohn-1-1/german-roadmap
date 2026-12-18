@@ -10,27 +10,24 @@
   <title>German Roadmap</title>
   <link rel="icon" href="assets/marks/crest-section.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/design.css">
   <noscript><style>.tab-panel[hidden] { display: block; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="header-main">
-      <div class="wrap brand">
-        <img src="assets/marks/logo-header.svg" width="7163" height="2108" alt="Joyce crest and wordmark">
-        <h1>German Roadmap</h1>
-      </div>
-    </div>
-    <div class="banner-rule" role="presentation"></div>
-    <div class="menu-bar">
+  <header class="site-header bar-header" id="top">
+    <div class="wrap bar">
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Section menu">
         <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-word">Menu</span>
       </button>
-      <span class="menu-lockup">
-        <img class="menu-crest" src="assets/marks/crest-on-blue.svg" alt="">
-        <span class="menu-rule" aria-hidden="true"></span>
-      </span>
+      <img class="bar-emblem" src="assets/marks/imperial-eagle-gold.svg" alt="">
       <p class="current-tab" id="current-tab">Overview</p>
+      <a class="bar-brand" href="#overview" aria-label="Joyce German Roadmap, overview">
+        <img class="bar-logo" src="assets/marks/logo-header.svg" width="7163" height="2108" alt="Joyce">
+        <span class="bar-title">German Roadmap</span>
+      </a>
+      <h1 class="visually-hidden">German Roadmap</h1>
     </div>
   </header>
 
@@ -228,12 +225,10 @@
           </section>
 
           <div class="ref-divider">
-            <div class="engraved-divider" aria-hidden="true">
-              <span class="div-rule"></span>
-              <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-              <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-              <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-              <span class="div-rule"></span>
+            <div class="tracery-divider" aria-hidden="true">
+              <span class="div-band"></span>
+              <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+              <span class="div-band flip"></span>
             </div>
             <h2 class="dash-label">Plan Reference</h2>
           </div>
@@ -337,12 +332,10 @@
           <p id="tick-message" role="status" hidden></p>
         </div>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <details class="fold start-closed" id="roadmap">
@@ -459,12 +452,10 @@
           <p class="phrase-note">Sie is the formal “you”, used with strangers; du is informal. Sie is always capitalized.</p>
         </details>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-cross" src="assets/marks/cross-patonce.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-cross" src="assets/ornaments/cross-patonce.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <details class="fold" id="faith">
@@ -478,8 +469,7 @@
           </div>
           <p>Prayers run alongside the lessons as prayer, not as drills. These three texts are the common Catholic wordings in German. Play reads the whole prayer in a synthetic voice. The English on each card is the prayer as it is said in English.</p>
           <div class="prayer-cards">
-            <article class="prayer-card">
-              <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+            <article class="prayer-card frame">
               <header class="prayer-head">
                 <div class="phrase-line" data-audio="assets/audio/vaterunser.mp3" data-phrase="Vater unser im Himmel">
                   <div class="prayer-titles">
@@ -520,8 +510,7 @@
               <p class="prayer-source">The closing doxology <span lang="de">„Denn dein ist das Reich und die Kraft und die Herrlichkeit in Ewigkeit.“</span> is printed in some ecumenical sources and is not part of this card or its audio. Wording as in common Catholic and ecumenical use; compare the Gotteslob. Sources: <a href="https://www.vaticannews.va/de/gebete/vater-unser.html">Vatican News</a>, <a href="https://bistum-regensburg.de/fileadmin/Dateien/pdf/Beten_GrundgebetedeschristlichenGlaubens.pdf">Bistum Regensburg</a>, <a href="https://www.kathpress.at/site/information/glaubensinfo/article/31.html">kathpress</a>.</p>
             </article>
 
-            <article class="prayer-card">
-              <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+            <article class="prayer-card frame">
               <header class="prayer-head">
                 <div class="phrase-line" data-audio="assets/audio/gegruesset-seist-du-maria.mp3" data-phrase="Gegrüßet seist du, Maria">
                   <div class="prayer-titles">
@@ -556,8 +545,7 @@
               <p class="prayer-source">The word <span lang="de">gebenedeit</span> is the traditional form of “blessed.” Wording as in common Catholic and ecumenical use; compare the Gotteslob. Sources: <a href="https://www.vaticannews.va/de/gebete/gegruesset-seist-du--maria.html">Vatican News</a>, <a href="https://bistum-regensburg.de/fileadmin/Dateien/pdf/Beten_GrundgebetedeschristlichenGlaubens.pdf">Bistum Regensburg</a>.</p>
             </article>
 
-            <article class="prayer-card">
-              <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+            <article class="prayer-card frame">
               <header class="prayer-head">
                 <div class="phrase-line" data-audio="assets/audio/ehre-sei-dem-vater.mp3" data-phrase="Ehre sei dem Vater">
                   <div class="prayer-titles">
@@ -587,12 +575,10 @@
           </div>
         </details>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <details class="fold start-closed" id="sound">
@@ -651,12 +637,10 @@
           <p>Dictionary and spelling: <a href="https://www.dwds.de/">DWDS</a> (meaning, grammar tables, example sentences) and <a href="https://www.duden.de/">Duden</a> (spelling and grammar).</p>
         </details>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <section id="varieties" aria-labelledby="varieties-title">
@@ -784,12 +768,10 @@
           </article>
         </details>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <details class="fold" id="people">
@@ -907,12 +889,10 @@
           <p>Read the headline, then the first paragraph. Look for <span lang="de">Umsatz</span>, <span lang="de">Auftrag</span>, and <span lang="de">Geschäftsjahr</span>. List the words that are understood. That reading is tracked item dom3.</p>
         </section>
 
-        <div class="engraved-divider" aria-hidden="true">
-          <span class="div-rule"></span>
-          <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-          <img class="div-eagle" src="assets/marks/imperial-eagle.svg" alt="">
-          <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-          <span class="div-rule"></span>
+        <div class="tracery-divider" aria-hidden="true">
+          <span class="div-band"></span>
+          <img class="div-sprig" src="assets/ornaments/oak-sprig.svg" alt="">
+          <span class="div-band flip"></span>
         </div>
 
         <section id="routine" aria-labelledby="routine-title">
@@ -951,7 +931,7 @@
       <div class="tab-panel" role="tabpanel" id="panel-reading" aria-labelledby="tab-reading" hidden>
         <details class="fold" id="bible">
           <summary><span class="sec-head"><h2>Long-Term Reading</h2></span></summary>
-          <aside class="level-callout">
+          <aside class="level-callout frame">
             <p class="dash-label">Two aims</p>
             <div class="level-pair">
               <div>
@@ -964,51 +944,44 @@
               </div>
             </div>
           </aside>
-          <div class="engraved-divider" aria-hidden="true">
-            <span class="div-rule"></span>
-            <img class="div-oak" src="assets/marks/oak-flank.svg" alt="">
-            <img class="div-cross" src="assets/marks/cross-patonce.svg" alt="">
-            <img class="div-oak flip" src="assets/marks/oak-flank.svg" alt="">
-            <span class="div-rule"></span>
+          <div class="tracery-divider final" aria-hidden="true">
+            <span class="div-band"></span>
+            <img class="div-cross" src="assets/ornaments/cross-patonce.svg" alt="">
+            <span class="div-band flip"></span>
           </div>
-          <article class="scan-card reading-card">
-            <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+          <article class="scan-card reading-card frame">
             <h3>Einheitsübersetzung 2016</h3>
             <p>The German Catholic Scripture translation. Start with John 1, the Prologue, <span lang="de">„Im Anfang war das Wort…“</span>.</p>
             <p><a href="https://www.bibleserver.com/EU/Johannes1">John 1 on ERF Bibleserver</a></p>
             <p class="fine">The Vaterunser on the prayer card is the liturgical and ecumenical wording. The Einheitsübersetzung 2016 text of Matthew 6:9–13 differs.</p>
           </article>
-          <article class="scan-card reading-card">
-            <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+          <article class="scan-card reading-card frame">
             <h3>Benedikt XVI. on vatican.va (German)</h3>
             <p>Papal texts in German. Start with the encyclical <span lang="de">Deus caritas est</span> (25 December 2005). The original language of the encyclical is not stated here.</p>
             <p><a href="https://www.vatican.va/content/benedict-xvi/de/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html">Deus caritas est, German</a></p>
           </article>
-          <article class="scan-card reading-card">
-            <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+          <article class="scan-card reading-card frame">
             <h3>Joseph Ratzinger Gesammelte Schriften (Herder)</h3>
             <p>The collected writings of Joseph Ratzinger as a German series. No price or availability is stated here.</p>
             <p><a href="https://www.herder.de/theologie-pastoral/shop/k2/reihen/joseph-ratzinger-gesammelte-schriften/">Herder, the series</a></p>
           </article>
-          <article class="scan-card reading-card">
-            <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+          <article class="scan-card reading-card frame">
             <h3>Handelsblatt and FAZ</h3>
             <p>Daily business and general press. Some articles may require a subscription.</p>
             <p><a href="https://www.handelsblatt.com/">Handelsblatt</a> · <a href="https://www.faz.net/aktuell/">FAZ</a></p>
           </article>
-          <article class="scan-card reading-card">
-            <p class="rubric-cross" aria-hidden="true"><img src="assets/marks/cross-patonce.svg" alt=""></p>
+          <article class="scan-card reading-card frame">
             <h3>Stepping stones</h3>
             <p>tagesschau in Einfacher Sprache and Nachrichtenleicht, listed under Resources, are the simpler news texts before this reading.</p>
           </article>
-          <aside class="takeaway">
+          <aside class="takeaway frame">
             <p class="takeaway-label">The takeaway</p>
             <p>Reading German Scripture, Ratzinger, and business press is a multi-year aim at roughly B2 to C1. It sits after July 2027 and outside the tracked milestones.</p>
           </aside>
         </details>
       </div>
 
-      <p class="source-note">Compiled December 12, 2026. Crest and wordmark in the German palette. Audio: synthetic voice de-DE-ConradNeural. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its license.</p>
+      <p class="source-note">Compiled December 12, 2026. Crest and wordmark in the German palette. Audio: synthetic voice de-DE-ConradNeural. Fonts: Playfair Display Lining, Montserrat, and UnifrakturMaguntia under the SIL Open Font License; Joyce Symbols under its license.</p>
       <footer class="site-footer">
         <img class="footer-eagle" src="assets/marks/imperial-eagle.svg" alt="">
         <p>German Roadmap</p>

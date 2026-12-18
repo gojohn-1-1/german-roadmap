@@ -16,9 +16,15 @@ Published at [https://gojohn-1-1.github.io/german-roadmap/](https://gojohn-1-1.g
 
 ## Brand
 
-Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header brand row uses the white primary logo, the crest locked to “Joyce.” The menu bar uses the white crest with a brass bar beside the section name. Section titles are plain Playfair labels. The monogram is not used. Licenses are in `assets/fonts/`.
+The page follows the Joyce sister-sites design (the same structure as irish-roadmap) with a German theme. Its styles are in `css/styles.css`, with the shared design layer in `css/design.css` loaded after it.
 
-The German palette keeps the Joyce roles: Prussian blue `#16324F` for the header and dark panels, deeper blue `#0E2238` for the darker shade, antique brass `#C59B27` for fills, bars, and text on those blues, and Rhine blue `#7EC4E0` for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Brass is not used as text on cream or parchment. Rhine blue stays on the takeaway spine and label and on the today marker in the phase strip.
+- **Header:** one bar. On the left are the menu button, the gold double-headed eagle (Reichsadler), a thin gold divider and the current section. On the right is the Joyce logo followed by “German Roadmap” in UnifrakturMaguntia, sized to the logo's x-height. The site name is hidden at 760px and below.
+- **Menu:** opens from the left. On touch screens a clearly sideways swipe to the right from anywhere opens it, and a swipe to the left on the open menu closes it. Areas that already scroll sideways keep their own swipe.
+- **Ornaments:** a Gothic tracery band (Vierpassfries) under the header and across the top of the menu, an oak sprig with acorns at each section break, a cross patonce before Prayer Texts and at the last break, an oak wreath around the current-phase ring, and a small quatrefoil inside set-apart cards.
+- **Cards:** one style, a thin rule line with no shadow. Set-apart cards (the takeaway, the level callout, prayer cards and long-term reading cards) carry the small quatrefoil inside the top centre.
+- **Type:** UnifrakturMaguntia for the wordmark, section titles and “The takeaway”; Playfair Display Lining for body headings and figures; Montserrat for body and interface text. Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. Licenses are in `assets/fonts/`.
+
+The palette keeps the Joyce roles: Prussian blue `#16324F` for the header and dark panels, deep blue `#0B1A2B`, gold `#D4AF37` for ornaments and text on the blues, ornament ink `#7A5F16` for ornaments on parchment and cream, and brass `#C59B27` on light grounds only for progress (ring arcs, bars and the current-phase badge). Rhine blue `#7EC4E0` marks today on the phase strip. Parchment `#f7f1e6`, cream `#fffdf8`, rule `#d8cbb4` and ink `#241c1e` stay close to the Joyce values.
 
 ## CEFR
 

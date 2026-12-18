@@ -1,0 +1,256 @@
+/* Joyce sister-sites design layer for German Roadmap. Loaded after styles.css.
+   Theme: gold Reichsadler emblem, UnifrakturMaguntia display face,
+   Gothic tracery (Vierpassfries) band, oak sprig at section breaks,
+   cross patonce at the last break, small quatrefoil in set-apart cards.
+   Colour rule: ornaments use --gold-ink on light grounds and --gold on
+   blue grounds. Brass on a light ground means progress only. */
+
+:root {
+  --track: #e6dcc7;
+  --brand-h: 34px;
+}
+
+/* ---------- One header bar ---------- */
+.site-header.bar-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--primary);
+  color: var(--cream);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+}
+.bar .menu-btn {
+  width: auto;
+  height: 44px;
+  gap: 0.6rem;
+  margin-left: -0.5rem;
+  padding: 0 0.35rem 0 0.6rem;
+  background: transparent;
+  border: 0;
+  color: var(--cream);
+}
+.bar .menu-btn:hover { color: var(--gold); background: transparent; }
+.bar .burger span { color: var(--gold); }
+.menu-word { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
+.bar-emblem { display: block; height: 34px; width: auto; flex: 0 0 auto; }
+.bar .current-tab {
+  margin: 0;
+  min-width: 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 1px solid rgba(212, 175, 55, 0.6);
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 253, 248, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "Joyce German Roadmap": the logo, then the site name in Fraktur at the
+   logo's x-height. UnifrakturMaguntia's x-height is 0.535em and the
+   wordmark's is 0.54 of the logo height, so font-size equals the logo
+   height. The logo drops 0.29 of its height to share the text baseline. */
+.bar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  margin-left: auto;
+  min-height: 44px;
+  font-size: var(--brand-h);
+  color: var(--cream);
+  text-decoration: none;
+}
+.bar-logo { display: block; height: var(--brand-h); width: auto; position: relative; top: calc(var(--brand-h) * 0.29); }
+.bar-title {
+  font-family: var(--fraktur);
+  font-weight: 400;
+  font-size: var(--brand-h);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  /* Live light-on-blue text draws heavier than the logo image: take a hair
+     off each stroke so the two weights match. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-stroke: 0.012em var(--primary);
+}
+.bar a:focus-visible,
+.bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 900px) { :root { --brand-h: 28px; } }
+@media (max-width: 760px) { .bar-title { display: none; } }
+@media (max-width: 640px) {
+  :root { --brand-h: 26px; }
+  .bar { min-height: 56px; gap: 0.6rem; }
+  .bar-emblem { height: 28px; }
+  .menu-word { display: none; }
+  .bar .current-tab { padding-left: 0.6rem; font-size: 1rem; font-family: var(--serif); font-weight: 700; color: var(--cream); }
+}
+
+/* Tracery band along the foot of the bar and across the top of the menu. */
+.bar-header::after,
+.drawer-top::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background: url("../assets/ornaments/tracery-gold.svg") 0 50% / auto 12px repeat-x;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+}
+.drawer-top { position: relative; padding-bottom: 1.1rem; }
+.drawer-top::after {
+  position: absolute;
+  left: -1.15rem; right: -1.15rem; bottom: 0;
+}
+.drawer-title { color: var(--gold); }
+
+/* Sticky offsets now that the bar is one row. */
+section, .fold, .panel-column, .stop-panel, h2, h3 { scroll-margin-top: calc(5rem + env(safe-area-inset-top)); }
+#phase-list .stop-panel { scroll-margin-top: calc(5rem + env(safe-area-inset-top)); }
+
+/* Swipe to open or close the menu: while a finger drags it, the drawer
+   shows and the panel follows with no easing. */
+.drawer.is-dragging { visibility: visible; }
+.drawer.is-dragging .drawer-panel,
+.drawer.is-dragging .drawer-overlay { transition: none; }
+
+/* ---------- Display face ---------- */
+h2:not(.dash-label):not(.now-name),
+.takeaway-label {
+  font-family: var(--fraktur);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+h2:not(.dash-label):not(.now-name) { font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.15; }
+
+/* ---------- Section breaks: band, motif, band ---------- */
+.tracery-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(30rem, 100%);
+  margin: 2.25rem auto 0.9rem;
+  pointer-events: none;
+}
+.div-band {
+  flex: 1 1 auto;
+  height: 12px;
+  background: url("../assets/ornaments/tracery.svg") 0 50% / auto 12px repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.div-band.flip {
+  background-position: 100% 50%;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 45%);
+  mask-image: linear-gradient(to left, transparent, #000 45%);
+}
+.tracery-divider img { display: block; width: auto; flex: 0 0 auto; }
+.tracery-divider .div-sprig { height: 2.1rem; }
+.tracery-divider .div-cross { height: 1.6rem; }
+.tracery-divider.final { margin-top: 3rem; }
+.tracery-divider.final .div-cross { height: 1.9rem; }
+
+/* ---------- Progress ring: oak wreath, brass arc ---------- */
+.ring-arc { stroke: var(--brass); stroke-linecap: round; }
+.ring-track { stroke: var(--track); }
+
+/* ---------- One card style ----------
+   Every card is cream with a single rule line and no drop shadow or
+   inner corner lines. Set-apart cards (.frame) add a small quatrefoil
+   inside the card at top centre: ornament tone on cream, gold on blue. */
+.dash-card,
+.week-tile,
+.scan-card,
+.prayer-card,
+.reading-card,
+.now-card,
+.stop-panel,
+.duo-bookmark {
+  background-image: none;
+  border-top: 0;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.frame {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: none;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  background: url("../assets/ornaments/quatrefoil-small.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.frame,
+.prayer-card.frame,
+.reading-card.frame,
+.takeaway.frame,
+.level-callout.frame { padding-top: calc(0.7rem + 24px + 0.65rem); }
+.prayer-card.frame,
+.reading-card.frame,
+.prayer-card.frame.is-playing { box-shadow: none; border: 1px solid var(--rule); }
+.prayer-card.frame.is-playing { background-color: #E6EDF4; border-color: var(--primary); }
+
+.takeaway.frame,
+.level-callout.frame {
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-left-width: 1px;
+  box-shadow: none;
+}
+.takeaway.frame::after,
+.level-callout.frame::after { background-image: url("../assets/ornaments/quatrefoil-small-gold.svg"); }
+.takeaway-label { color: var(--gold); font-size: 1.35rem; line-height: 1.1; }
+.level-callout .dash-label { color: var(--gold); }
+.level-callout a { color: var(--cream); }
+
+/* ---------- Colour rule: no brass decoration on light grounds ---------- */
+.duo-phase { box-shadow: inset 3px 0 0 var(--primary); }
+.ref-strip p { box-shadow: inset 0 3px 0 var(--primary), inset 0 0 0 1px var(--rule); }
+.w-duo { background: var(--gold-ink); --swatch: var(--gold-ink); }
+.phrase-line.is-playing,
+tbody tr.is-playing,
+tbody tr.is-playing:nth-child(even) { box-shadow: inset 3px 0 0 var(--primary); }
+@media (max-width: 720px) {
+  table tbody tr.is-playing,
+  table tbody tr.is-playing:nth-child(even) { box-shadow: inset 3px 0 0 var(--primary), inset 0 0 0 1px var(--rule); }
+}
+
+@media print {
+  .site-header.bar-header { position: static; }
+  .bar-header::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .prayer-card, .reading-card { border-top: 1px solid #cfc3b0 !important; }
+  .frame::after,
+  .div-band,
+  .tracery-divider img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-arc { transition: none; }
+}
+
+@media print {
+  .bar .menu-btn,
+  .bar .current-tab { display: none !important; }
+  .bar-title { display: inline !important; -webkit-text-stroke: 0; }
+}
+
+/* The four-cases table is wider than a phone: let it scroll inside its
+   own box rather than widening the page (also keeps the menu swipe off it). */
+@media (max-width: 720px) {
+  .table-wrap:has(> .pair-table) { overflow-x: auto; }
+}
