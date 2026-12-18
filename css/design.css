@@ -72,7 +72,12 @@
   text-decoration: none;
 }
 .bar-logo { display: block; height: var(--brand-h); width: auto; position: relative; top: calc(var(--brand-h) * 0.29); }
-.bar-title {
+.bar-joyce { display: flex; align-items: baseline; }
+/* Option A: the crest keeps its own roman J (it is the shield's right edge
+   in the traced logo), and the rest of the name follows in Fraktur. */
+.bar-oyce { margin-left: 0.03em; }
+.bar-title,
+.bar-oyce {
   font-family: var(--fraktur);
   font-weight: 400;
   font-size: var(--brand-h);
@@ -247,6 +252,7 @@ tbody tr.is-playing:nth-child(even) { box-shadow: inset 3px 0 0 var(--primary); 
   .bar .menu-btn,
   .bar .current-tab { display: none !important; }
   .bar-title { display: inline !important; -webkit-text-stroke: 0; }
+  .bar-oyce { -webkit-text-stroke: 0; }
 }
 
 /* The four-cases table is wider than a phone: let it scroll inside its
