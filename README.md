@@ -20,12 +20,14 @@ The page follows the Joyce sister-sites design (the same structure as irish-road
 
 - **Header:** one bar. On the left are the menu button, the gold double-headed eagle (Reichsadler), a thin gold divider and the current section. On the right is the Joyce logo followed by “German Roadmap” in UnifrakturMaguntia, sized to the logo's x-height. The site name is hidden at 760px and below.
 - **Menu:** opens from the left. On touch screens a clearly sideways swipe to the right from anywhere opens it, and a swipe to the left on the open menu closes it. Areas that already scroll sideways keep their own swipe.
-- **Ornaments:** a Gothic tracery band (Vierpassfries) under the header and across the top of the menu, an oak sprig with acorns at each section break, a cross patonce before Prayer Texts and at the last break, an oak wreath around the current-phase ring, and a small quatrefoil inside set-apart cards.
+- **Ornaments:** a Gothic tracery band (Vierpassfries) under the header and across the top of the menu, a small oak wreath at each section break, a cross patonce before Prayer Texts and at the last break, an oak wreath around the current-phase ring, and a small quatrefoil inside set-apart cards.
 - **Cards:** one style, a thin rule line with no shadow. Set-apart cards (the takeaway, the level callout, prayer cards and long-term reading cards) carry the small quatrefoil inside the top centre.
 - **Type:** UnifrakturMaguntia for the wordmark, section titles and “The takeaway”; Playfair Display Lining for body headings and figures; Montserrat for body and interface text. Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. Licenses are in `assets/fonts/`.
 
 The palette keeps the Joyce roles: Prussian blue `#16324F` for the header and dark panels, deep blue `#0B1A2B`, gold `#D4AF37` for ornaments and text on the blues, ornament ink `#7A5F16` for ornaments on parchment and cream, and brass `#C59B27` on light grounds only for progress (ring arcs, bars and the current-phase badge). Rhine blue `#7EC4E0` marks today on the phase strip. Parchment `#f7f1e6`, cream `#fffdf8`, rule `#d8cbb4` and ink `#241c1e` stay close to the Joyce values.
 
+
+Sourced artwork lives in `assets/sourced/`, with each file's source and licence in `assets/sourced/SOURCES.md`. The oak wreath on the progress ring and at the section breaks is an 1890 *Meyers Konversations-Lexikon* engraving (public domain).
 ## CEFR
 
 A1 to C2 name the Common European Framework of Reference (Council of Europe). The lines on Level Definitions paraphrase Table 1, the global scale, at [coe.int](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale). They were checked against that page in December 2026. They are not the official sentences, and they are not a rating of this plan. The “Meaning here” table is this plan’s own use of the levels: A1 through Phase 2, A2 as the Phase 3–4 target, B1 only with more hours, and B2 to C1 as the long-term reading aim.
