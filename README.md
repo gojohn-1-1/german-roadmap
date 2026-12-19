@@ -39,3 +39,7 @@ Nicos Weg unit titles are taken from the Deutsche Welle A1 course page as read o
 The three prayer texts are the common Catholic wordings in German, checked in December 2026 against Vatican News, the Diocese of Regensburg, kathpress, and a Deutsche Bischofskonferenz statement. The Gotteslob book was not opened, so the page does not print hymn numbers. Phrase and prayer audio is a synthetic voice, `de-DE-ConradNeural`, in Standarddeutsch. No phonetic spelling is printed.
 
 Business & Daily covers a short industry vocabulary, company releases, and gym and daily-routine German. DACH varieties are a selector on Phrases & Reference. This plan teaches Standarddeutsch. The long-term reading — German Scripture, Joseph Ratzinger / Benedict XVI in German, and the German business press — sits after July 2027 and outside the 30 milestones.
+
+## Standing Rules
+
+**Cloudflare Workers First:** Delegate tasks to Cloudflare Workers whenever possible. AI bots and agents should take on only the tasks that Cloudflare Workers cannot handle.
