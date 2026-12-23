@@ -19,6 +19,9 @@
   background: var(--primary);
   color: var(--cream);
   padding-top: env(safe-area-inset-top, 0px);
+  /* Paint Prussian blue into the top bounce / status area. */
+  box-shadow: 0 -100vh 0 0 var(--primary);
+  box-shadow: 0 -100dvh 0 0 var(--primary);
 }
 .bar {
   display: flex;
@@ -237,7 +240,7 @@ tbody tr.is-playing:nth-child(even) { box-shadow: inset 3px 0 0 var(--primary); 
 }
 
 @media print {
-  .site-header.bar-header { position: static; }
+  .site-header.bar-header { position: static; box-shadow: none; }
   .bar-header::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .prayer-card, .reading-card { border-top: 1px solid #cfc3b0 !important; }
   .frame::after,

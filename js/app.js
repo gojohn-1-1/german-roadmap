@@ -1498,6 +1498,21 @@
     onScroll();
   }
 
+  function bindVisualViewport() {
+    var root = document.documentElement;
+    var sync = function () {
+      var vv = window.visualViewport;
+      var height = vv && vv.height ? vv.height : window.innerHeight;
+      if (height > 0) root.style.setProperty("--vvh", height + "px");
+    };
+    sync();
+    window.addEventListener("resize", sync);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", sync);
+      window.visualViewport.addEventListener("scroll", sync);
+    }
+  }
+
   function init() {
     document.documentElement.classList.add("js");
     state.saving = probeStorage();
@@ -1507,6 +1522,7 @@
     state.duolingoUnit = record.duolingoUnit;
     stackTables();
     bindToTop();
+    bindVisualViewport();
     bindMenuCrest();
     bindPhraseAudio();
     bind();

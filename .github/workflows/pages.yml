@@ -33,7 +33,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _site/
+          cp index.html .nojekyll manifest.webmanifest apple-touch-icon.png icon-192.png icon-512.png _site/
           cp -r css js assets _site/
 
       - name: Upload artifact
