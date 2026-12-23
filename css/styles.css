@@ -89,14 +89,17 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--primary);
+  /* Bottom canvas matches the parchment page so Safari's bottom bar
+     and the home-indicator edge do not show a gray strip. */
+  background-color: var(--parchment);
 }
 
 body {
   margin: 0;
-  /* Prussian blue is what iOS samples for the status bar and the top bounce.
-     The content slab below paints the warm parchment, including the bottom bounce. */
-  background-color: var(--primary);
+  /* Parchment fills the page canvas, including the bottom bounce.
+     The sticky header, its upward shadow, and body::before keep the
+     status bar and top bounce on Prussian blue. */
+  background-color: var(--parchment);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -144,6 +147,7 @@ a:hover { color: var(--depth); }
   background-color: var(--parchment);
   min-height: 100vh;
   min-height: 100dvh;
+  min-height: min(100dvh, var(--vvh, 100dvh));
 }
 
 .wrap.page > main {
