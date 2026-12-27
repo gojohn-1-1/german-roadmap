@@ -347,16 +347,6 @@
       if (on) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
-    var pin = $("today-pin");
-    if (pin) {
-      var start = new Date(2026, 11, 14);
-      var end = new Date(2027, 6, 31);
-      var span = calendarDays(start, end);
-      var soFar = calendarDays(start, today);
-      var frac = span ? Math.max(0, Math.min(1, soFar / span)) : 0;
-      pin.style.left = (frac * 100) + "%";
-      pin.hidden = false;
-    }
 
     var slot = $("next-slot");
     if (slot) {
